@@ -2,6 +2,16 @@
 
 Tools to phylogenetically classify ribonucleotide reductase (RNR) proteins.
 
+## Usage
+
+```bash
+nextflow run nf-core/phyloplace -r 2.4.0 \
+    --phylosearch_input https://raw.githubusercontent.com/erikrikarddaniel/rnr-subclassification/master/rnr_phylosearch.csv \
+    --search_fasta <proteins.faa> --outdir <dir> -profile <profile>
+```
+
+The sheet covers NrdA and NrdB (including NrdE and NrdF).
+
 ## License
 
 Code is licensed under the MIT license (`LICENSE`).
