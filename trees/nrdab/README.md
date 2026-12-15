@@ -15,6 +15,18 @@ For each subclass except z, all sequences in the smallest clade holding every se
 z is not monophyletic in this tree, so only sequences with agreeing z labels get `NrdABz`.
 Other sequences are labelled `NrdAB` only.
 
+The 178 `NrdEF` sequences also get a group, `NrdEF1`, `NrdEF2` or `NrdEF3`, from `scripts/assign_nrdef_groups.py` (run after `make_nrdab_reference.py`).
+Each NrdB part is given the group of its best scoring NrdF1, NrdF2 (with NrdF2q and NrdF2v) or NrdF3 profile.
+NrdE has a single group, so the NrdF group names the pair.
+All three groups are clades of the tree with UFBoot 100, and the assignments are in `nrdef_groups.tsv`.
+NrdF2q (9) and NrdF2v (41) are class Ie and get a fourth level, `NrdAB;NrdEF;NrdEF2;NrdEF2q` and `NrdAB;NrdEF;NrdEF2;NrdEF2v`; the 23 other NrdEF2 stop at `NrdEF2`.
+NrdF2v is a clade of the tree (UFBoot 100).
+NrdF2q is not: eight of its sequences form a clade (UFBoot 100) and the ninth sits next to the NrdF2v sequences, so, as for NrdABz, the label follows the profile.
+The script checks the defining motif at the three glutamates that are conserved in NrdEF1, NrdEF2 and NrdEF3: all nine NrdF2q have QSK and all 41 NrdF2v have VPK there.
+
+A placed sequence gets a label for the NrdA+NrdB pair, so the label does not tell which component the query is.
+To find that, combine the `hmmrank` output (`NrdA` or `NrdB`) with the placement classification.
+
 The tree has 1637 concatenated NrdAB sequences and a 49 sequence NrdJ outgroup.
 It was inferred with `-m LG+R10+I -B 1000 -nm 10000`.
 
