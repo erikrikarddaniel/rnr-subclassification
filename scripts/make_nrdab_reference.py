@@ -8,6 +8,7 @@ import collections
 import re
 import sys
 
+TOP = "RNR+GRE;NrdABJ;"
 PREFIX = "nrdab_consistent_200_0.75_NrdAB_concat_plus_NrdArBr_plus_NrdJ.co.BLOSUM30.bmge"
 AB_NAME = re.compile(r"^(.+?)_[ABHIR]+_([A-Za-z]+)__(GC[AF]_.+)$")
 J_NAME = re.compile(r"^(.+?)_(NrdJ(?:k|o|a_b))_(GC[AF]_.+)$")
@@ -69,7 +70,7 @@ def main(source, out):
     rooted = [leaves - c if c & outgroup else c for c in found]
     rooted = [c for c in rooted if not c & outgroup]
 
-    taxonomy = {n: f"NrdJ;{old[n]}" for n in outgroup}
+    taxonomy = {n: f"{TOP}NrdJ;{old[n].replace('NrdJa+b', 'NrdJab')}" for n in outgroup}
     labelled = collections.defaultdict(set)
     for n in leaves - outgroup:
         labelled[subclass(old[n])].add(n)
@@ -81,10 +82,10 @@ def main(source, out):
             members = min((c for c in rooted if members <= c), key=len)
         for n in members:
             assert n not in taxonomy, f"subclass clades overlap at {n}"
-            taxonomy[n] = "NrdAB;NrdEF" if x == "EF" else f"NrdAB;NrdAB{x}"
+            taxonomy[n] = f"{TOP}NrdAB;NrdEF" if x == "EF" else f"{TOP}NrdAB;NrdAB{x}"
 
     for n in leaves - set(taxonomy):
-        taxonomy[n] = "NrdAB"
+        taxonomy[n] = f"{TOP}NrdAB"
 
     renamed = {raw[n]: new[n] for n in leaves}
     alignment = re.sub(r"^>(.+)$", lambda m: ">" + renamed[m[1]], alignment, flags=re.M)

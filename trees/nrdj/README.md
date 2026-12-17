@@ -20,6 +20,8 @@ The tree is unrooted.
 
 ## Classification
 
+Every label starts with the two top levels `RNR+GRE;NrdABJ`, e.g. `RNR+GRE;NrdABJ;NrdJ;NrdJk`.
+
 Labels follow the clades of the tree, not the older profile-based labels of the sequences.
 Each of the seven subclasses is a clade with UFBoot 84-100 in the LG+R10 tree and in a LG+C20+G4 tree: NrdJm (83 sequences), NrdJn (15), NrdJd (144), NrdJk (111), NrdJo (44), NrdJab (110) and NrdJg (21).
 One sequence is outside the subclass clades and gets `NrdJ`.

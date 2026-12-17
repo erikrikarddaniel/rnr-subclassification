@@ -20,6 +20,8 @@ The tree is unrooted.
 
 ## Classification
 
+Every label starts with the two top levels `RNR+GRE;NrdD+GRE`, e.g. `RNR+GRE;NrdD+GRE;NrdD;NrdDk`.
+
 Labels follow the clades of the tree, not the older profile-based labels of the sequences, which include unclassified (`uc`) and class-level `NrdD` assignments.
 The six subclasses are NrdDc (89 sequences), NrdDk (146), NrdDn (44), NrdDh (53), NrdDp (112) and NrdDo (71).
 NrdDc, NrdDk, NrdDn, NrdDh and NrdDp are clades with UFBoot 94-100 in a LG+C20+G4 tree.

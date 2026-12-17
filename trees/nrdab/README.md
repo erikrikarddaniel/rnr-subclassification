@@ -11,6 +11,8 @@ It removes the old classification from the sequence names in the alignment, tree
 ## Classification
 
 Labels follow the tree, and are the same for NrdA and NrdB.
+Every label starts with the two top levels `RNR+GRE;NrdABJ`, shared with the NrdJ tree, so a subclass label is e.g. `RNR+GRE;NrdABJ;NrdAB;NrdABg`.
+The tables below leave the top levels out.
 For each subclass except z, all sequences in the smallest clade holding every sequence with agreeing old A and B labels get that subclass.
 z is not monophyletic in this tree, so only sequences with agreeing z labels get `NrdABz`.
 Other sequences are labelled `NrdAB` only.
@@ -19,7 +21,7 @@ The 178 `NrdEF` sequences also get a group, `NrdEF1`, `NrdEF2` or `NrdEF3`, from
 Each NrdB part is given the group of its best scoring NrdF1, NrdF2 (with NrdF2q and NrdF2v) or NrdF3 profile.
 NrdE has a single group, so the NrdF group names the pair.
 All three groups are clades of the tree with UFBoot 100, and the assignments are in `nrdef_groups.tsv`.
-NrdF2q (9) and NrdF2v (41) are class Ie and get a fourth level, `NrdAB;NrdEF;NrdEF2;NrdEF2q` and `NrdAB;NrdEF;NrdEF2;NrdEF2v`; the 23 other NrdEF2 stop at `NrdEF2`.
+NrdF2q (9) and NrdF2v (41) are class Ie and get a fourth level, `NrdAB;NrdEF;NrdEF2;NrdEF2q` and `NrdAB;NrdEF;NrdEF2;NrdEF2v` (without the top levels); the 23 other NrdEF2 stop at `NrdEF2`.
 NrdF2v is a clade of the tree (UFBoot 100).
 NrdF2q is not: eight of its sequences form a clade (UFBoot 100) and the ninth sits next to the NrdF2v sequences, so, as for NrdABz, the label follows the profile.
 The script checks the defining motif at the three glutamates that are conserved in NrdEF1, NrdEF2 and NrdEF3: all nine NrdF2q have QSK and all 41 NrdF2v have VPK there.

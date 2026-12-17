@@ -27,7 +27,7 @@ spec.loader.exec_module(ref)
 
 PROFILES = ["NrdF1", "NrdF2", "NrdF2q", "NrdF2v", "NrdF3"]
 taxonomy = dict(line.rstrip("\n").split("\t") for line in open(out / "nrdab.taxonomy.tsv"))
-ef = {n for n, t in taxonomy.items() if t.startswith("NrdAB;NrdEF")}
+ef = {n for n, t in taxonomy.items() if t.startswith(ref.TOP + "NrdAB;NrdEF")}
 
 sequences, name = {}, None
 for line in open(source / "s250_add_missing_subclasses.d" / "nrdab_consistent_200_0.75_NrdB.co.alnfaa"):
@@ -91,6 +91,6 @@ with open(out / "nrdef_groups.tsv", "w") as f:
     f.write("leaf\tgroup\tprofile\tscore\n")
     f.writelines(f"{n}\t{group[n]}\t{best[n][0]}\t{best[n][1]}\n" for n in sorted(ef))
 with open(out / "nrdab.taxonomy.tsv", "w") as f:
-    f.writelines(f"{n}\t{'NrdAB;NrdEF;' + label[n] if n in ef else t}\n" for n, t in taxonomy.items())
+    f.writelines(f"{n}\t{ref.TOP + 'NrdAB;NrdEF;' + label[n] if n in ef else t}\n" for n, t in taxonomy.items())
 for g, c in sorted(collections.Counter(label.values()).items()):
     print(g, c)
