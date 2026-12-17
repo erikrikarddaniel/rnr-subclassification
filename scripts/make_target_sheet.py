@@ -21,15 +21,18 @@ NRDAB = (
     + ["NrdB"] + [f"NrdB{x}" for x in "eg"] + [f"NrdBh{i}" for i in range(1, 5)]
     + [f"NrdB{x}" for x in "iknqrz"] + ["NrdF"]
 )
-DECOYS = ["R2lox"]
+NRDJ = ["NrdJ"] + [f"NrdJ{x}" for x in ("m", "n", "d", "k", "o", "ab", "g")]
+NRDD = ["NrdD"] + [f"NrdD{x}" for x in "cdfhknop"]
+DECOYS = ["R2lox", "GRE"]
 
 COLUMNS = ["target", "hmm", "refseqfile", "refphylogeny", "model", "alignmethod", "taxonomy", "reftreename"]
 
 
 def epa_model(report):
-    """LG+R10+I with IQ-TREE's fitted values, in the parameterisation of RAxML-NG and EPA-NG."""
+    """LG+R10 (+I if fitted) with IQ-TREE's fitted values, in the parameterisation of RAxML-NG and EPA-NG."""
     text = report.read_text()
-    pinv = float(re.search(r"Proportion of invariable sites: ([\d.]+)", text)[1])
+    found = re.search(r"Proportion of invariable sites: ([\d.]+)", text)
+    pinv = float(found[1]) if found else 0.0
     line = re.search(r"Site proportion and rates: (.+)", text)[1]
     categories = [(float(p), float(r)) for p, r in re.findall(r"\(([\d.]+),([\d.]+)\)", line)]
     # IQ-TREE's proportions include the invariable sites and its rates are per site overall;
@@ -37,7 +40,8 @@ def epa_model(report):
     total = sum(p for p, _ in categories)
     weights = "/".join(f"{p / total:.6f}" for p, _ in categories)
     rates = "/".join(f"{r * (1 - pinv):.6f}" for _, r in categories)
-    return f"LG+R{len(categories)}{{{rates}}}{{{weights}}}+IU{{{pinv}}}"
+    invariable = f"+IU{{{pinv}}}" if found else ""
+    return f"LG+R{len(categories)}{{{rates}}}{{{weights}}}{invariable}"
 
 
 def main():
@@ -52,19 +56,23 @@ def main():
             sys.exit(f"Missing file: {relative}")
         return f"{base}/{relative}"
 
-    nrdab = {
-        "refseqfile": path("trees/nrdab/nrdab.alnfaa"),
-        "refphylogeny": path("trees/nrdab/nrdab.newick"),
-        "model": epa_model(REPO / "trees/nrdab/nrdab.iqtree"),
-        "alignmethod": "hmmer",
-        "taxonomy": path("trees/nrdab/nrdab.taxonomy.tsv"),
-        "reftreename": "NrdAB",
-    }
+    def tree(name, reftreename, alignmethod="hmmer"):
+        return {
+            "refseqfile": path(f"trees/{name}/{name}.alnfaa"),
+            "refphylogeny": path(f"trees/{name}/{name}.newick"),
+            "model": epa_model(REPO / f"trees/{name}/{name}.iqtree"),
+            "alignmethod": alignmethod,
+            "taxonomy": path(f"trees/{name}/{name}.taxonomy.tsv"),
+            "reftreename": reftreename,
+        }
+
+    sets = [(NRDAB, tree("nrdab", "NrdAB")), (NRDJ, tree("nrdj", "NrdJ")), (NRDD, tree("nrdd", "NrdD"))]
 
     out = csv.DictWriter(sys.stdout, COLUMNS, lineterminator="\n")
     out.writeheader()
-    for target in NRDAB:
-        out.writerow({"target": target, "hmm": path(f"hmm/{target}.hmm"), **nrdab})
+    for targets, columns in sets:
+        for target in targets:
+            out.writerow({"target": target, "hmm": path(f"hmm/{target}.hmm"), **columns})
     for target in DECOYS:
         out.writerow({"target": target, "hmm": path(f"hmm/{target}.hmm")})
 

@@ -10,7 +10,8 @@ nextflow run nf-core/phyloplace -r 2.4.0 \
     --search_fasta <proteins.faa> --outdir <dir> -profile <profile>
 ```
 
-The sheet covers NrdA and NrdB (including NrdE and NrdF).
+The sheet covers NrdA and NrdB (including NrdE and NrdF), NrdJ and NrdD, with `R2lox` and `GRE` as decoys.
+Each reference tree has its own README in `trees/` with its origin and classification.
 
 ## License
 
